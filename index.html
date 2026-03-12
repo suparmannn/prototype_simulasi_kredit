@@ -14,207 +14,60 @@
             --text-secondary: #666;
         }
 
-        * {
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
-
-        body {
-            background-color: #f4f4f4;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-        }
+        * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: #f4f4f4; margin: 0; display: flex; justify-content: center; }
 
         .mobile-container {
-            width: 100%;
-            max-width: 414px;
-            min-height: 100vh;
+            width: 100%; max-width: 414px; min-height: 100vh;
             background-color: var(--bg-color);
             box-shadow: 0 0 30px rgba(0,0,0,0.1);
-            display: flex;
-            flex-direction: column;
+            display: flex; flex-direction: column;
+            position: relative;
         }
 
-        /* Header */
-        header {
-            background-color: var(--primary-red);
-            color: white;
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            font-weight: 600;
-            font-size: 18px;
-        }
+        header { background-color: var(--primary-red); color: white; padding: 20px; display: flex; align-items: center; font-weight: 600; font-size: 18px; }
         .back-btn { margin-right: 15px; cursor: pointer; font-size: 24px; }
 
-        /* Stepper */
-        .stepper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 25px 20px;
-            background: white;
-            border-bottom: 1px solid #eee;
-        }
+        .stepper { display: flex; justify-content: center; align-items: center; padding: 25px 20px; background: white; border-bottom: 1px solid #eee; }
         .step { display: flex; align-items: center; font-size: 14px; font-weight: 500; color: #333; }
-        .circle {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            border: 2px solid #e0e0e0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-right: 10px;
-            font-size: 12px;
-            color: #999;
-        }
+        .circle { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #e0e0e0; display: flex; justify-content: center; align-items: center; margin-right: 10px; font-size: 12px; color: #999; }
         .circle.active { border-color: var(--primary-red); color: var(--primary-red); font-weight: bold; }
         .circle.checked { background: var(--primary-red); border-color: var(--primary-red); color: white; }
         .line { width: 60px; height: 1.5px; background: #e0e0e0; margin: 0 15px; }
         .line.active { background: var(--primary-red); }
 
-        /* Content */
         .content { padding: 30px 24px; flex-grow: 1; }
-        
         .form-group { margin-bottom: 24px; }
-        label { 
-            display: block; 
-            font-size: 14px; 
-            margin-bottom: 10px; 
-            color: var(--text-main); 
-            font-weight: 600;
-        }
+        label { display: block; font-size: 14px; margin-bottom: 10px; color: var(--text-main); font-weight: 600; }
         
-        select, input {
-            width: 100%;
-            padding: 14px 16px;
-            border: 1.5px solid var(--border-color);
-            border-radius: 12px;
-            font-size: 15px;
-            outline: none;
-            background: white;
-            transition: border-color 0.2s;
-        }
-        select:focus, input:focus { border-color: var(--primary-red); }
-
-        .input-wrapper { position: relative; }
-        /* .input-wrapper .unit {
-            position: absolute;
-            right: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-weight: 600;
-            color: #000; */
-       .input-row {
-    display: flex;
-    align-items: center;
-    gap: 12px; /* Jarak antara kotak input dan teks Bulan */
-}
-
-.input-row input {
-    flex: 1; /* Kotak input mengambil sisa ruang yang ada */
-}
-
-.unit-outside {
-    font-weight: 700;
-    color: #000;
-    font-size: 15px;
-    white-space: nowrap;
-}
-        
-
+        select, input { width: 100%; padding: 14px 16px; border: 1.5px solid var(--border-color); border-radius: 12px; font-size: 15px; outline: none; background: white; }
+        .input-row { display: flex; align-items: center; gap: 12px; }
+        .input-row input { flex: 1; }
+        .unit-outside { font-weight: 700; color: #000; font-size: 15px; }
         .helper-text { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
 
-        /* Result View */
         h2 { font-size: 18px; margin-bottom: 30px; line-height: 1.4; font-weight: 700; }
-        .result-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 18px;
-            font-size: 15px;
-        }
+        .result-row { display: flex; justify-content: space-between; margin-bottom: 18px; font-size: 15px; }
         .result-row .label { color: var(--text-secondary); }
         .result-row .value { font-weight: 600; color: var(--text-main); }
 
-        /* Buttons */
-        .btn-continue {
-            width: 100%;
-            background-color: var(--primary-red);
-            color: white;
-            padding: 16px;
-            border-radius: 12px;
-            border: none;
-            font-weight: 700;
-            font-size: 15px;
-            margin-top: 10px;
-            cursor: pointer;
-        }
+        .btn-continue { width: 100%; background-color: var(--primary-red); color: white; padding: 16px; border-radius: 12px; border: none; font-weight: 700; font-size: 15px; margin-top: 10px; cursor: pointer; }
         .btn-container { display: flex; gap: 15px; margin-top: 30px; }
-        .btn-cancel {
-            background: transparent;
-            color: var(--primary-red);
-            border: none;
-            font-weight: 700;
-            cursor: pointer;
-            padding: 10px;
-        }
+        .btn-cancel { background: transparent; color: var(--primary-red); border: none; font-weight: 700; cursor: pointer; padding: 10px; }
 
-       .hidden { 
-    display: none !important; 
-}
+        .hidden { display: none !important; }
 
-        /* Styling Custom Alert */
-.modal-overlay {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-}
-
-.modal-content {
-    background: white;
-    width: 80%;
-    max-width: 320px;
-    padding: 24px;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    animation: zoomIn 0.2s ease-out;
-}
-
-.modal-header {
-    font-weight: 700;
-    font-size: 18px;
-    margin-bottom: 12px;
-    color: var(--primary-red);
-}
-
-.modal-body {
-    font-size: 14px;
-    color: var(--text-secondary);
-    line-height: 1.5;
-    margin-bottom: 24px;
-}
-
-@keyframes zoomIn {
-    from { transform: scale(0.9); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-}
+        /* Modal */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: white; width: 85%; max-width: 320px; padding: 24px; border-radius: 20px; text-align: center; }
+        .modal-header { font-weight: 700; font-size: 18px; margin-bottom: 12px; color: var(--primary-red); }
+        .modal-body { font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 24px; white-space: pre-line; }
     </style>
 </head>
 <body>
 
 <div class="mobile-container">
-    <header>
-        <span class="back-btn">‹</span>
-        <span>Simulasi Kredit</span>
-    </header>
+    <header><span class="back-btn">‹</span><span>Simulasi Kredit</span></header>
 
     <div class="stepper">
         <div class="step"><div id="circle1" class="circle active">1</div> Step 1</div>
@@ -226,48 +79,35 @@
         <div class="form-group">
             <label>Pilih Kredit</label>
             <select id="jenisKredit" onchange="updateRanges()">
-                <option value="kta">KTA (Kredit Tanpa Agunan)</option>
-                <option value="kda">KDA (Kredit Dengan Agunan)</option>
-                <option value="konven">Konven</option>
+                <option value="kta">Kredit Tanpa Agunan</option>
+                <option value="kda">Kredit Dengan Agunan</option>
+                <option value="insidentil">Kredit Insidentil / Sebrakan</option>
             </select>
         </div>
 
         <div class="form-group">
             <label>Plafond</label>
             <input type="text" id="plafondInput" placeholder="Rp.0" oninput="formatCurrency(this)">
-            <p class="helper-text" id="plafondRange">Jangka Nilai Plafond: Rp.1.400.000 - Rp.5.000.000</p>
+            <p class="helper-text" id="plafondRange">Jangka Nilai Plafond: Rp.2.000.000 - Rp.5.000.000</p>
         </div>
 
         <div class="form-group">
-        <label>Lama</label>
-        <div class="input-row">
-        <input type="number" id="lamaInput" placeholder="0">
-        <span class="unit-outside">Bulan</span>
-         </div>
-               <p class="helper-text" id="lamaRange">Jangka Lama Bulan: 3 Bulan - 24 Bulan</p>
+            <label>Lama</label>
+            <div class="input-row">
+                <input type="number" id="lamaInput" placeholder="0">
+                <span class="unit-outside">Bulan</span>
+            </div>
+            <p class="helper-text" id="lamaRange">Jangka Lama Bulan: 3 Bulan - 24 Bulan</p>
         </div>
 
         <button class="btn-continue" onclick="goToStep2()">Continue</button>
     </div>
 
     <div id="step2-content" class="content hidden">
-        <h2 id="resTitle">Simulasi KTA (Kredit Tanpa Agunan)</h2>
-        
-        <div class="result-row">
-            <span class="label">plafond</span>
-            <span class="value" id="resPlafond">Rp.0</span>
-        </div>
-        
-        <div class="result-row">
-            <span class="label">Lama</span>
-            <span class="value" id="resLama">0 Bulan</span>
-        </div>
-        
-        <div class="result-row" style="margin-top: 10px;">
-            <span class="label">Besar Angsuran (Per Bulan)</span>
-            <span class="value" id="resAngsuran">Rp.0</span>
-        </div>
-
+        <h2 id="resTitle">Hasil Simulasi</h2>
+        <div class="result-row"><span class="label">Plafond</span><span class="value" id="resPlafond">Rp.0</span></div>
+        <div class="result-row"><span class="label">Lama</span><span class="value" id="resLama">0 Bulan</span></div>
+        <div class="result-row" style="margin-top: 10px;"><span class="label">Besar Angsuran (Per Bulan)</span><span class="value" id="resAngsuran">Rp.0</span></div>
         <div class="btn-container">
             <button class="btn-continue" style="flex: 2;">Continue</button>
             <button class="btn-cancel" style="flex: 1;" onclick="goToStep1()">Cancel</button>
@@ -275,135 +115,108 @@
     </div>
 </div>
 
-   <div id="customAlert" class="modal-overlay hidden">
+<div id="customAlert" class="modal-overlay hidden">
     <div class="modal-content">
         <div class="modal-header">Peringatan</div>
-        <div class="modal-body" id="alertMessage">Pesan error di sini.</div>
+        <div class="modal-body" id="alertMessage"></div>
         <button class="btn-continue" onclick="closeAlert()">OK</button>
     </div>
 </div>
+
 <script>
-    // Data Konfigurasi per Produk
     const creditData = {
-        kta: {
-            label: "KTA (Kredit Tanpa Agunan)",
-            plafondMin: 1400000,
-            plafondMax: 5000000,
-            tenorMin: 3,
-            tenorMax: 24,
-            bunga: 0.05
-        },
-        kda: {
-            label: "KDA (Kredit Dengan Agunan)",
-            plafondMin: 2000000,
-            plafondMax: 50000000,
-            tenorMin: 3,
-            tenorMax: 36,
-            bunga: 0.025
-        },
-        konven: {
-            label: "Konven",
-            plafondMin: 1000000,
-            plafondMax: 100000000,
-            tenorMin: 6,
-            tenorMax: 60,
-            bunga: 0 // Waiting confirm
-        }
+        kta: { label: "Kredit Tanpa Agunan", pMin: 2000000, pMax: 5000000, tMin: 3, tMax: 24 },
+        kda: { label: "Kredit Dengan Agunan", pMin: 2000000, pMax: 1000000000, tMin: 3, tMax: 60 },
+        insidentil: { label: "Kredit Insidentil / Sebrakan", pMin: 2000000, pMax: 1000000000, tMin: 3, tMax: 12 }
     };
 
     function updateRanges() {
         const type = document.getElementById('jenisKredit').value;
         const data = creditData[type];
-        
-        document.getElementById('plafondRange').innerText = 
-            `Jangka Nilai Plafond: Rp.${data.plafondMin.toLocaleString('id-ID')} - Rp.${data.plafondMax.toLocaleString('id-ID')}`;
-        
-        document.getElementById('lamaRange').innerText = 
-            `Jangka Lama Bulan: ${data.tenorMin} Bulan - ${data.tenorMax} Bulan`;
+        document.getElementById('plafondRange').innerText = `Jangka Nilai Plafond: Rp.${data.pMin.toLocaleString('id-ID')} - Rp.${data.pMax.toLocaleString('id-ID')}`;
+        document.getElementById('lamaRange').innerText = `Jangka Lama Bulan: ${data.tMin} Bulan - ${data.tMax} Bulan`;
     }
 
-    // Fungsi Masking Rupiah
     function formatCurrency(input) {
         let value = input.value.replace(/[^0-9]/g, "");
-        if (value === "") {
-            input.value = "";
-            return;
+        if (value === "") { input.value = ""; return; }
+        input.value = "Rp." + new Intl.NumberFormat('id-ID').format(value);
+    }
+
+    function parseCurrency(text) { return parseInt(text.replace(/[^0-9]/g, "")) || 0; }
+
+    function showModal(msg) {
+        document.getElementById('alertMessage').innerText = msg;
+        document.getElementById('customAlert').classList.remove('hidden');
+    }
+
+    function closeAlert() { document.getElementById('customAlert').classList.add('hidden'); }
+
+    function getLogicTier(type, plafond) {
+        if (type === 'kta') return { bunga: 0.05, maxTenor: 24 };
+        
+        if (type === 'kda') {
+            if (plafond <= 50000000) return { bunga: 0.025, maxTenor: 36 };
+            if (plafond <= 300000000) return { bunga: 0.015, maxTenor: 60 };
+            if (plafond <= 500000000) return { bunga: 0.01, maxTenor: 60 };
+            return { bunga: 0.0095, maxTenor: 60 };
         }
-        let formatted = new Intl.NumberFormat('id-ID').format(value);
-        input.value = "Rp." + formatted;
+
+        if (type === 'insidentil') {
+            if (plafond <= 50000000) return { bunga: 0.025, maxTenor: 12 };
+            if (plafond <= 100000000) return { bunga: 0.02, maxTenor: 12 };
+            if (plafond <= 200000000) return { bunga: 0.018, maxTenor: 12 };
+            if (plafond <= 500000000) return { bunga: 0.0175, maxTenor: 12 };
+            return { bunga: 0.016, maxTenor: 12 };
+        }
     }
 
-    function parseCurrency(text) {
-        return parseInt(text.replace(/[^0-9]/g, "")) || 0;
+    function goToStep2() {
+        const type = document.getElementById('jenisKredit').value;
+        const plafond = parseCurrency(document.getElementById('plafondInput').value);
+        const lama = parseInt(document.getElementById('lamaInput').value);
+        const baseData = creditData[type];
+
+        if (!plafond || !lama) return showModal("Harap isi semua data.");
+
+        // Validasi Plafond Umum
+        if (plafond < baseData.pMin || plafond > baseData.pMax) {
+            return showModal(`Plafond tidak sesuai!\nMin: Rp.${baseData.pMin.toLocaleString()}\nMax: Rp.${baseData.pMax.toLocaleString()}`);
+        }
+
+        // Ambil Tiering Bunga & Tenor Spesifik
+        const tier = getLogicTier(type, plafond);
+
+        // Validasi Tenor Berdasarkan Nominal (Kasus KDA 50jt)
+        if (lama < baseData.tMin || lama > tier.maxTenor) {
+            return showModal(`Jangka waktu tidak sesuai untuk nominal ini!\nMaksimal: ${tier.maxTenor} Bulan`);
+        }
+
+        const angsuran = Math.round((plafond / lama) + (plafond * tier.bunga));
+
+        document.getElementById('resTitle').innerText = `Simulasi ${baseData.label}`;
+        document.getElementById('resPlafond').innerText = "Rp." + plafond.toLocaleString('id-ID');
+        document.getElementById('resLama').innerText = lama + " Bulan";
+        document.getElementById('resAngsuran').innerText = "Rp." + angsuran.toLocaleString('id-ID');
+
+        document.getElementById('step1-content').classList.add('hidden');
+        document.getElementById('step2-content').classList.remove('hidden');
+        document.getElementById('circle1').classList.replace('active', 'checked');
+        document.getElementById('circle1').innerHTML = "✓";
+        document.getElementById('line1').classList.add('active');
+        document.getElementById('circle2').classList.add('active');
     }
 
-    function showModal(message) {
-    document.getElementById('alertMessage').innerText = message;
-    document.getElementById('customAlert').classList.remove('hidden');
-}
-
-// Fungsi untuk menutup Alert
-function closeAlert() {
-    document.getElementById('customAlert').classList.add('hidden');
-}
-
-// Update fungsi goToStep2 kamu pada bagian validasi
-function goToStep2() {
-    const type = document.getElementById('jenisKredit').value;
-    const data = creditData[type];
-    const rawPlafond = parseCurrency(document.getElementById('plafondInput').value);
-    const lama = parseInt(document.getElementById('lamaInput').value);
-
-    if (!rawPlafond || !lama) {
-        showModal("Harap isi semua data terlebih dahulu."); // Pakai showModal
-        return;
-    }
-
-    if (rawPlafond < data.plafondMin || rawPlafond > data.plafondMax) {
-        showModal(`Nominal Plafond tidak sesuai!\nMin: Rp.${data.plafondMin.toLocaleString('id-ID')}\nMax: Rp.${data.plafondMax.toLocaleString('id-ID')}`);
-        return;
-    }
-
-    if (lama < data.tenorMin || lama > data.tenorMax) {
-        showModal(`Jangka waktu tidak sesuai!\nMin: ${data.tenorMin} Bulan\nMax: ${data.tenorMax} Bulan`);
-        return;
-    }
-
-    // --- Jika lolos validasi, lanjut ke perhitungan ---
-    const bungaValue = rawPlafond * data.bunga;
-    const pokokValue = rawPlafond / lama;
-    const totalAngsuran = Math.round(pokokValue + bungaValue);
-
-    // Update UI Result
-    document.getElementById('resTitle').innerText = `Simulasi ${data.label}`;
-    document.getElementById('resPlafond').innerText = "Rp." + rawPlafond.toLocaleString('id-ID');
-    document.getElementById('resLama').innerText = lama + " Bulan";
-    document.getElementById('resAngsuran').innerText = "Rp." + totalAngsuran.toLocaleString('id-ID');
-
-    // Navigasi
-    document.getElementById('step1-content').classList.add('hidden');
-    document.getElementById('step2-content').classList.remove('hidden');
-    
-    // Stepper
-    document.getElementById('circle1').classList.remove('active');
-    document.getElementById('circle1').classList.add('checked');
-    document.getElementById('circle1').innerHTML = "✓";
-    document.getElementById('line1').classList.add('active');
-    document.getElementById('circle2').classList.add('active');
-}
     function goToStep1() {
         document.getElementById('step1-content').classList.remove('hidden');
         document.getElementById('step2-content').classList.add('hidden');
-        document.getElementById('circle1').classList.add('active');
-        document.getElementById('circle1').classList.remove('checked');
+        document.getElementById('circle1').classList.replace('checked', 'active');
         document.getElementById('circle1').innerHTML = "1";
         document.getElementById('line1').classList.remove('active');
         document.getElementById('circle2').classList.remove('active');
     }
 
-    // Jalankan update pertama kali
     updateRanges();
 </script>
-
 </body>
 </html>
